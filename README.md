@@ -58,7 +58,7 @@ art = pickle.load(open('model.pickle', 'rb'))
 
 Запуск: `pip install -r requirements.txt`, затем `streamlit run app.py`.
 
-Ссылка на приложение в Streamlit Community Cloud: _вставить после публикации_.
+Ссылка на приложение в Streamlit Community Cloud: https://mfdgyqdsvowxfwx9pdszkp.streamlit.app
 
 В приложении три вкладки:
 - **EDA:** таблица данных, распределения цены и ее логарифма, тепловая карта корреляций, график цены от выбранного числового признака, boxplot цены по выбранной категории.

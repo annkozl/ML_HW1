@@ -1,4 +1,5 @@
 import pickle
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -6,6 +7,8 @@ import pandas as pd
 import seaborn as sns
 import streamlit as st
 from sklearn.metrics import r2_score
+
+BASE = Path(__file__).parent  # пути считаем от папки с app.py, чтобы запуск работал из любой папки
 
 st.set_page_config(page_title="Цены на автомобили", layout="wide")
 
@@ -17,7 +20,7 @@ FEATURES = ["year", "km_driven", "fuel", "seller_type", "transmission",
 # ---------- загрузка модели и данных ----------
 @st.cache_resource
 def load_model():
-    with open("model.pickle", "rb") as f:
+    with open(BASE / "model.pickle", "rb") as f:
         return pickle.load(f)
 
 
@@ -28,7 +31,7 @@ def to_number(s):
 
 @st.cache_data
 def load_train():
-    df = pd.read_csv("data/cars_train.csv")
+    df = pd.read_csv(BASE / "data" / "cars_train.csv")
     feats = [c for c in df.columns if c != "selling_price"]
     df = df.drop_duplicates(subset=feats).reset_index(drop=True)
     for c in NUM_RAW:
